@@ -1,0 +1,44 @@
+﻿@model IEnumerable<TiendaMVC.Models.Pedido>
+@{
+    ViewData["Title"] = "Pedidos";
+}
+
+<div class="page-header">
+    <h1 class="page-title">Pedidos</h1>
+    <a href="/Pedidos/Create" class="btn btn-primary">+ Nuevo Pedido</a>
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert">✓ @TempData["Mensaje"]</div>
+}
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Cliente</th>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Cant.</th>
+                <th>Total</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td class="muted">@p.Id</td>
+                    <td><strong>@p.Cliente</strong></td>
+                    <td>@p.Producto?.Nombre</td>
+                    <td><span class="badge badge-purple">@p.Producto?.Categoria?.Nombre</span></td>
+                    <td><span class="badge badge-green">×@p.Cantidad</span></td>
+                    <td class="price">S/ @p.Total.ToString("N2")</td>
+                    <td class="muted">@p.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

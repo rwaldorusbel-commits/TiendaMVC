@@ -1,0 +1,50 @@
+﻿@model TiendaMVC.Models.Pedido
+@{
+    ViewData["Title"] = "Nuevo Pedido";
+}
+
+<div class="page-header">
+    <h1 class="page-title">Nuevo Pedido</h1>
+    <a href="/Pedidos" class="btn btn-secondary">← Volver</a>
+</div>
+
+<div class="form-card">
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-error">
+                @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <div>@e.ErrorMessage</div>
+                }
+            </div>
+        }
+
+        <div class="form-group">
+            <label asp-for="Cliente">Nombre del cliente</label>
+            <input asp-for="Cliente" placeholder="Ej. Juan Pérez" />
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ProductoId">Producto</label>
+            <select asp-for="ProductoId" asp-items="ViewBag.Productos">
+                <option value="">— Seleccionar —</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Cantidad">Cantidad</label>
+            <input asp-for="Cantidad" type="number" min="1" placeholder="1" />
+        </div>
+
+        <p class="muted" style="margin-bottom:1rem;">
+            💡 El total se calcula automáticamente según el precio del producto.
+        </p>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+            Crear Pedido
+        </button>
+    </form>
+</div>
